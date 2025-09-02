@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h1>Moje książki - wypożyczenia</h1>
+    <p class="lead">Tutaj możesz zobaczyć, kto wypożyczył Twoje książki i na jaki adres je wysłać.</p>
+
+    <div class="row mt-4">
+        <div class="col-12">
+            <h3>Aktualne wypożyczenia</h3>
+            {% if books_with_borrows %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Tytuł książki</th>
+                            <th>Autor</th>
+                            <th>Wypożyczone przez</th>
+                            <th>Adres wysyłki</th>
+                            <th>Data wypożyczenia</th>
+                            <th>Termin zwrotu</th>
+                            <th>Kontakt</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in books_with_borrows %}
+                        <tr>
+                            <td>{{ item.book.title }}</td>
+                            <td>{{ item.book.author }}</td>
+                            <td>
+                                {{ item.borrower.username }}
+                                {% if item.borrower.first_name or item.borrower.last_name %}
+                                <br><small>({{ item.borrower.first_name }} {{ item.borrower.last_name }})</small>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {{ item.book.return_address }}
+                                <br>
+                                <small class="text-muted">Adres do wysyłki książki</small>
+                            </td>
+                            <td>{{ item.borrow.borrow_date.strftime('%Y-%m-%d') }}</td>
+                            <td>
+                                {{ item.borrow.due_date.strftime('%Y-%m-%d') }}
+                                {% if item.borrow.due_date < current_date %}
+                                <span class="badge bg-danger">Przetrzymana</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a href="mailto:{{ item.borrower.email }}" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-envelope"></i> Email
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i> Obecnie nikt nie wypożyczył Twoich książek.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3>Historia wypożyczeń</h3>
+            {% if returned_borrows %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead class="table-secondary">
+                        <tr>
+                            <th>Tytuł książki</th>
+                            <th>Autor</th>
+                            <th>Wypożyczone przez</th>
+                            <th>Data wypożyczenia</th>
+                            <th>Data zwrotu</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for item in returned_borrows %}
+                        <tr>
+                            <td>{{ item.book.title }}</td>
+                            <td>{{ item.book.author }}</td>
+                            <td>
+                                {{ item.borrower.username }}
+                                {% if item.borrower.first_name or item.borrower.last_name %}
+                                <br><small>({{ item.borrower.first_name }} {{ item.borrower.last_name }})</small>
+                                {% endif %}
+                            </td>
+                            <td>{{ item.borrow.borrow_date.strftime('%Y-%m-%d') }}</td>
+                            <td>{{ item.borrow.return_date.strftime('%Y-%m-%d') }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <div class="alert alert-info">
+                <i class="bi bi-info-circle"></i> Brak historii wypożyczeń.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Sekcja z książkami użytkownika -->
+    <div class="row mt-5">
+        <div class="col-12">
+            <h3>Moje książki w bibliotece</h3>
+            {% if user_books %}
+                <p>Liczba Twoich książek: {{ user_books|length }}</p>
+            {% endif %}
+        </div>
+    </div>
+    <div class="row">
+        {% if user_books %}
+            {% for book in user_books %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if book.image_url %}
+                    <img src="{{ book.image_url }}" class="card-img-top" alt="{{ book.title }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                    <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <span class="text-white">Brak obrazka</span>
+                    </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ book.title }}</h5>
+                        <p class="card-text">
+                            <strong>Autor:</strong> {{ book.author }}<br>
+                            <strong>ISBN:</strong> {{ book.isbn }}<br>
+                            <strong>Data publikacji:</strong> {{ book.published_date }}<br>
+                            <strong>Dodana przez:</strong> {{ book.owner.username }}<br>
+                            <strong>Adres zwrotu:</strong> {{ book.return_address }}
+                        </p>
+                        <div class="d-flex justify-content-between mt-3">
+                            <a href="{{ url_for('edit_book', book_id=book.id) }}" class="btn btn-warning btn-sm">Edytuj</a>
+                            <form action="{{ url_for('delete_book', book_id=book.id) }}" method="POST">
+                                <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Czy na pewno chcesz usunąć tę książkę?');">Usuń</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="col-12">
+                <div class="alert alert-warning">
+                    <i class="bi bi-exclamation-triangle"></i> Nie masz jeszcze żadnych książek w bibliotece.
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

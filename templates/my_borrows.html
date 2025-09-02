@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1>Moje wypożyczenia</h1>
+
+        <h3 class="mt-4">Aktywne wypożyczenia</h3>
+        {% if active_borrows %}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Tytuł książki</th>
+                        <th>Autor</th>
+                        <th>Data wypożyczenia</th>
+                        <th>Termin zwrotu</th>
+                        <th>Akcje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for borrow in active_borrows %}
+                    <tr>
+                        <td>{{ borrow.book.title }}</td>
+                        <td>{{ borrow.book.author }}</td>
+                        <td>{{ borrow.borrow_date.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ borrow.due_date.strftime('%Y-%m-%d') }}</td>
+                        <td>
+                            <form action="{{ url_for('return_book', borrow_id=borrow.id) }}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-sm btn-success">Zwróć</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">Nie masz aktywnych wypożyczeń.</div>
+        {% endif %}
+
+        <h3 class="mt-4">Historia wypożyczeń</h3>
+        {% if borrow_history %}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Tytuł książki</th>
+                        <th>Autor</th>
+                        <th>Data wypożyczenia</th>
+                        <th>Data zwrotu</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for borrow in borrow_history %}
+                    <tr>
+                        <td>{{ borrow.book.title }}</td>
+                        <td>{{ borrow.book.author }}</td>
+                        <td>{{ borrow.borrow_date.strftime('%Y-%m-%d') }}</td>
+                        <td>{{ borrow.return_date.strftime('%Y-%m-%d') }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">Brak historii wypożyczeń.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

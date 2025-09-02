@@ -1,0 +1,13 @@
+.table th {
+    background-color: #f8f9fa;
+    border-top: none;
+}
+
+.badge {
+    font-size: 0.7em;
+}
+
+.alert {
+    border: none;
+    border-radius: 0.5rem;
+}

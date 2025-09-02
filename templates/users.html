@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 class="mb-4">Użytkownicy</h1>
+
+<div class="row">
+    {% for user in users %}
+    <div class="col-md-6 mb-3">
+        <div class="card">
+            <div class="card-body">
+                <h5 class="card-title">{{ user.username }}</h5>
+                <p class="card-text">
+                    <strong>Imię i nazwisko:</strong>
+                    {% if user.first_name and user.last_name %}
+                        {{ user.first_name }} {{ user.last_name }}
+                    {% else %}
+                        Nie podano
+                    {% endif %}<br>
+                    <strong>Email:</strong> {{ user.email }}<br>
+                    <strong>Liczba książek:</strong> {{ user.books_added|length }}
+                </p>
+                <a href="{{ url_for('user_profile', user_id=user.id) }}" class="btn btn-primary">Zobacz profil</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

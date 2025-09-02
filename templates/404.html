@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="text-center">
+    <h1>404 - Strona nie znaleziona</h1>
+    <p>Przepraszamy, ale strona, której szukasz, nie istnieje.</p>
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Strona główna</a>
+</div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Witaj w systemie bibliotecznym UsedGoodsLibrary</h1><br><br>
+    <h3>Tutaj każdy użytkownik może dodać swoje książki, które będą widoczne dla wszystkich użytkowników!</h3>
+    <h5>Nie musisz kupować nowych książek! Wypożyczaj je od innych użytkowników!</h5>
+    <br>
+
+<div class="row mt-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Książki</h5>
+                <p class="card-text">{{ stats.total_books }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Członkowie</h5>
+                <p class="card-text">{{ stats.total_users }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Przeczytane</h5>
+                <p class="card-text">{{ stats.borrowed_books }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger mb-3">
+            <div class="card-body">
+                <h5 class="card-title">Przetrzymane</h5>
+                <p class="card-text">{{ stats.overdue_books }}</p>
+            </div>
+        </div>
+    </div>
+    <div><p></p></div>
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-8">
+            <div class="text-center">
+                <img src="https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1200&q=80"
+                     alt="Ludzie dzielący się książkami"
+                     class="img-fluid rounded shadow"
+                     style="max-height: 400px; object-fit: cover;">
+                <p class="text-muted mt-2">Dziel się książkami i poznawaj nowych ludzi!</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

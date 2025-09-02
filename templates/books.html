@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Książki</h1>
+    <a href="{{ url_for('add_book') }}" class="btn btn-primary">Dodaj książkę</a>
+</div>
+
+<div class="row">
+    {% for book in books %}
+    <div class="col-md-4 mb-4">
+        <div class="card h-100">
+            {% if book.image_url %}
+            <img src="{{ book.image_url }}" class="card-img-top" alt="{{ book.title }}" style="height: 200px; object-fit: cover;">
+            {% else %}
+            <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center" style="height: 200px;">
+                <span class="text-white">Brak obrazka</span>
+            </div>
+            {% endif %}
+            <div class="card-body">
+                <h5 class="card-title">{{ book.title }}</h5>
+                <p class="card-text">
+                    <strong>Autor:</strong> {{ book.author }}<br>
+                    <strong>ISBN:</strong> {{ book.isbn }}<br>
+                    <strong>Data publikacji:</strong> {{ book.published_date }}<br>
+                    <strong>Dodana przez:</strong> {{ book.owner.username }}<br>
+                    <strong>Adres zwrotu:</strong> {{ book.return_address }}
+                </p>
+            </div>
+            <div class="card-footer">
+                {% if book.is_available() %}
+                    {% if book.owner_id != current_user.id %}
+                    <form action="{{ url_for('borrow_book', book_id=book.id) }}" method="post">
+                        <button type="submit" class="btn btn-success w-100">Wypożycz</button>
+                    </form>
+                    {% else %}
+                    <button class="btn btn-outline-secondary w-100" disabled>Twoja książka</button>
+                    {% endif %}
+                {% else %}
+                    <button class="btn btn-danger w-100" disabled>Wypożyczona</button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
